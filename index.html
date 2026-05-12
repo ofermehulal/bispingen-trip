@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehulal Family — Germany Trip (Aug 13-28, 2026)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f7f5f1;
+  color: #2b2a27;
+  line-height: 1.5;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+header.hero {
+  background: linear-gradient(135deg, #1f6b54 0%, #2d8a6e 100%);
+  color: white;
+  padding: 28px 24px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+header.hero h1 { margin: 0 0 6px; font-size: 26px; }
+header.hero .sub { opacity: 0.92; font-size: 14px; }
+header.hero .meta {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+  font-size: 13px;
+}
+header.hero .meta div { background: rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 20px; }
+
+.section { margin: 28px 0 12px; }
+.section h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: #1f6b54;
+  border-bottom: 2px solid #e2ddd2;
+  padding-bottom: 6px;
+}
+.section .sub-text { font-size: 13px; color: #666; margin: 4px 0 14px; }
+
+/* GROUP STRIP */
+.group-strip {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.fam { font-size: 13px; }
+.fam .name { font-weight: 700; color: #1f6b54; font-size: 13px; margin-bottom: 2px; }
+.fam .who { color: #555; }
+.fam .vibe { font-size: 11px; color: #888; font-style: italic; margin-top: 2px; }
+
+/* MAP */
+.map-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  margin-bottom: 8px;
+}
+.map-card svg { width: 100%; height: auto; display: block; }
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px;
+  margin-top: 8px; color: #555;
+}
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* TRACK FILTERS */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.filters button {
+  background: white;
+  border: 1px solid #d6cfc0;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.filters button:hover { border-color: #1f6b54; color: #1f6b54; }
+.filters button.active {
+  background: #1f6b54;
+  color: white;
+  border-color: #1f6b54;
+}
+.filters button .count {
+  font-size: 10px;
+  background: rgba(0,0,0,0.08);
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+.filters button.active .count { background: rgba(255,255,255,0.25); }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border-top: 3px solid #1f6b54;
+}
+.card.track-resort { border-top-color: #6b9bcc; }
+.card.track-group { border-top-color: #1f6b54; }
+.card.track-hiking { border-top-color: #6c8a3d; }
+.card.track-theme { border-top-color: #c9842f; }
+.card.track-toddler { border-top-color: #c46b9d; }
+.card.track-grand { border-top-color: #8b6db5; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card h3 { margin: 0 0 4px; font-size: 15px; color: #2b2a27; }
+.card .drive {
+  background: #f0ebe0; color: #6b5e3f; font-size: 11px;
+  padding: 3px 8px; border-radius: 10px; white-space: nowrap;
+  font-weight: 600;
+}
+.card .track-label {
+  font-size: 10px; color: #888; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600;
+}
+.card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.card .tag {
+  font-size: 10px; padding: 2px 7px; border-radius: 10px;
+  background: #eef4f1; color: #1f6b54; text-transform: uppercase; letter-spacing: 0.3px;
+  font-weight: 600;
+}
+.card .tag.rain { background: #e3eef7; color: #1d5b8f; }
+.card .tag.must { background: #fff4e3; color: #b76b14; }
+.card .desc { font-size: 13px; color: #555; margin: 4px 0 10px; flex-grow: 1; }
+.card .tip { font-size: 12px; color: #6b5e3f; font-style: italic; margin-top: 4px; padding-top: 8px; border-top: 1px dashed #e2ddd2; }
+
+/* FOOD SECTION */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.food-block {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-left: 4px solid #b8474a;
+}
+.food-block h3 { margin: 0 0 10px; font-size: 15px; color: #b8474a; }
+.food-block ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.food-block li { margin-bottom: 8px; color: #444; }
+.food-block li strong { color: #2b2a27; }
+.food-block .small { font-size: 11px; color: #888; }
+
+/* ROAD TRIP */
+.day {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-left: 4px solid #c9842f;
+}
+.day h3 { margin: 0 0 4px; font-size: 16px; color: #c9842f; }
+.day .date { font-size: 12px; color: #888; margin-bottom: 12px; }
+.day ul { margin: 0; padding-left: 20px; }
+.day li { margin-bottom: 6px; font-size: 14px; }
+.day li strong { color: #2b2a27; }
+.day .drive-bar {
+  font-size: 12px; color: #6b5e3f; background: #f0ebe0;
+  padding: 6px 10px; border-radius: 6px; margin: 10px 0;
+  display: inline-block;
+}
+
+/* NOTE */
+.note {
+  background: #fff8e6;
+  border-left: 4px solid #e8b143;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #6b5316;
+  margin: 12px 0;
+}
+.note strong { color: #4a3a10; }
+
+/* PRACTICAL TIPS */
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.pick {
+  background: linear-gradient(135deg, #f5efe3, #ebe2d0);
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.pick strong { display: block; color: #1f6b54; margin-bottom: 3px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Germany trip · 4 families · Aug 13–28, 2026</h1>
+  <div class="sub">Center Parcs Bispinger Heide + 3-day road trip to Frankfurt</div>
+  <div class="meta">
+    <div>👨‍👩‍👧‍👦 14 people, 6 kids ages 2–12</div>
+    <div>🏡 Aug 14–25: Bispingen base</div>
+    <div>🚗 Aug 26–28: Road trip (10 people)</div>
+    <div>⏰ Departures from house: 10:00 earliest</div>
+    <div>🍳 Breakfast always at the house</div>
+  </div>
+</header>
+
+<!-- THE FAMILIES -->
+<div class="section">
+  <h2>The crew</h2>
+  <div class="group-strip">
+    <div class="fam">
+      <div class="name">Grandparents</div>
+      <div class="who">2 adults</div>
+      <div class="vibe">Cities, museums, sites · solo trips OK</div>
+    </div>
+    <div class="fam">
+      <div class="name">Older sister + family</div>
+      <div class="who">2 adults · Roni (12), Dani (9)</div>
+      <div class="vibe">Hiking, nature, real walks</div>
+    </div>
+    <div class="fam">
+      <div class="name">Ofer + Maya</div>
+      <div class="who">+ Shira (8), Noa (5)</div>
+      <div class="vibe">Cool stuff · food · open to anything</div>
+    </div>
+    <div class="fam">
+      <div class="name">Dana + family</div>
+      <div class="who">2 adults · Yali (5), Arielle (2)</div>
+      <div class="vibe">Easy days, short outings, naps</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="section">
+  <h2>Map at a glance</h2>
+  <div class="map-card">
+    <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="520" fill="#f4f1e8"/>
+      <path d="M 280 60 Q 340 50 400 70 Q 460 65 510 85 Q 540 110 555 140 Q 580 175 575 220 Q 600 260 590 305 Q 595 355 580 395 Q 555 440 510 460 Q 450 475 390 470 Q 330 460 280 440 Q 235 410 220 365 Q 200 320 215 270 Q 205 220 225 175 Q 240 125 280 60 Z"
+        fill="#e8e2d2" stroke="#bcb29a" stroke-width="1.5"/>
+      <path d="M 360 165 L 395 280 L 410 315 L 440 425" stroke="#c9842f" stroke-width="3" stroke-dasharray="6,5" fill="none"/>
+
+      <circle cx="340" cy="135" r="5" fill="#6b9bcc"/>
+      <text x="350" y="132" font-size="12" fill="#444" font-weight="600">Hamburg</text>
+      <text x="350" y="146" font-size="10" fill="#777">~1h day trip</text>
+
+      <circle cx="285" cy="160" r="4" fill="#6b9bcc"/>
+      <text x="225" y="158" font-size="11" fill="#444">Bremen</text>
+
+      <circle cx="360" cy="165" r="9" fill="#1f6b54" stroke="white" stroke-width="2.5"/>
+      <text x="375" y="170" font-size="13" fill="#1f6b54" font-weight="700">Bispingen ★</text>
+      <text x="375" y="183" font-size="10" fill="#777">Center Parcs base</text>
+
+      <text x="395" y="200" font-size="10" fill="#7a8a6c" font-style="italic">Lüneburger Heide</text>
+
+      <circle cx="370" cy="225" r="4" fill="#6b9bcc"/>
+      <text x="380" y="229" font-size="11" fill="#444">Hannover</text>
+
+      <circle cx="395" cy="280" r="5" fill="#c9842f"/>
+      <text x="405" y="278" font-size="11" fill="#c9842f" font-weight="600">Hann. Münden</text>
+      <text x="405" y="291" font-size="9" fill="#777">stop · lunch</text>
+
+      <circle cx="410" cy="315" r="6" fill="#c9842f"/>
+      <text x="420" y="313" font-size="12" fill="#c9842f" font-weight="700">Kassel</text>
+      <text x="420" y="326" font-size="9" fill="#777">overnight 1 · Bergpark</text>
+
+      <circle cx="395" cy="305" r="3" fill="#c9842f" opacity="0.7"/>
+      <text x="335" y="307" font-size="9" fill="#888" font-style="italic">Sababurg</text>
+
+      <circle cx="440" cy="425" r="7" fill="#1f6b54"/>
+      <text x="452" y="425" font-size="13" fill="#1f6b54" font-weight="700">Frankfurt ★</text>
+      <text x="452" y="438" font-size="10" fill="#777">overnight 2 · fly home</text>
+
+      <g transform="translate(720, 80)">
+        <circle r="22" fill="white" stroke="#bcb29a"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="11" font-weight="700" fill="#444">N</text>
+        <path d="M 0 -5 L -4 6 L 0 3 L 4 6 Z" fill="#c9842f"/>
+      </g>
+      <g transform="translate(60, 470)">
+        <line x1="0" y1="0" x2="80" y2="0" stroke="#444" stroke-width="2"/>
+        <line x1="0" y1="-4" x2="0" y2="4" stroke="#444" stroke-width="2"/>
+        <line x1="80" y1="-4" x2="80" y2="4" stroke="#444" stroke-width="2"/>
+        <text x="40" y="18" text-anchor="middle" font-size="10" fill="#666">~100 km</text>
+      </g>
+    </svg>
+    <div class="map-legend">
+      <span><span class="dot" style="background:#1f6b54"></span> Base / overnight</span>
+      <span><span class="dot" style="background:#6b9bcc"></span> Day trip city</span>
+      <span><span class="dot" style="background:#c9842f"></span> Road trip stop</span>
+      <span style="color:#c9842f">— — — Aug 26–28 route</span>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES BY TRACK -->
+<div class="section">
+  <h2>Activity menu — Bispingen base (Aug 14–25)</h2>
+  <div class="sub-text">No day-by-day plan. Pick from any track each morning based on weather, energy, and who's around. All drive times are from Center Parcs Bispinger Heide.</div>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- FOOD LAYER -->
+<div class="section">
+  <h2>🍽️ Food layer</h2>
+  <div class="sub-text">Breakfast at the house every day. Group dinners alternate between cooking in and eating out. Lunches are usually wherever you happen to be.</div>
+  <div class="food-grid">
+    <div class="food-block">
+      <h3>Group dinners IN — house cooking nights</h3>
+      <ul>
+        <li><strong>Pasta night</strong> — easiest with kids; bolognese + a veggie sauce. Buy at Edeka in Bispingen.</li>
+        <li><strong>BBQ in the garden</strong> — sausages (Bratwurst, Currywurst), corn, salads. Most lodges have a grill.</li>
+        <li><strong>Pizza night</strong> — Center Parcs sells pizza dough, or order from the resort pizzeria for delivery.</li>
+        <li><strong>Schnitzel & potatoes</strong> — proper German night. Schnitzel is cheap and quick.</li>
+        <li><strong>Fish night</strong> — fresh fish from the Bispingen fish counter (or pick up smoked fish from Hamburg if doing a day trip).</li>
+        <li><strong>Build-your-own taco / wrap night</strong> — universally kid-friendly.</li>
+      </ul>
+      <p class="small">Tip: rotate which family cooks each night. Buy in bulk at Edeka, Aldi, or the Marktkauf in Soltau.</p>
+    </div>
+
+    <div class="food-block">
+      <h3>Group dinners OUT — book ahead for 14</h3>
+      <ul>
+        <li><strong>Hof Tütsberg (15 min)</strong> — historic heath farmstead restaurant. Heidschnucke lamb, traditional German, big tables. Quintessentially Lüneburg Heath. <em>Reserve ≥1 week ahead.</em></li>
+        <li><strong>Heiderose, Bispingen (5 min)</strong> — solid hotel restaurant in town, large groups OK, kid-friendly menu.</li>
+        <li><strong>Bispinger Hof (5 min)</strong> — German classics, biergarten in summer, easy with kids.</li>
+        <li><strong>Krone Bier- & Eventhaus, Lüneburg (45 min)</strong> — big, lively beer hall in Lüneburg's old town. Combine with an afternoon walking the town.</li>
+        <li><strong>In-resort Grand Café / Pancake House</strong> — fallback for a no-driving night, kids love it.</li>
+      </ul>
+      <p class="small">For 14 people, call the day you arrive to book — even 2-3 nights is fine.</p>
+    </div>
+
+    <div class="food-block">
+      <h3>Local heath specialties to try</h3>
+      <ul>
+        <li><strong>Heidschnucke</strong> — the famous heath lamb. Available at most traditional restaurants.</li>
+        <li><strong>Buchweizentorte</strong> — buckwheat-and-cranberry cake. Try at any heath café.</li>
+        <li><strong>Mettbrötchen</strong> — raw pork on a roll with onions. (Adventurous adults only.)</li>
+        <li><strong>Heidehonig</strong> — heather honey, dark and strong. Buy a jar to take home.</li>
+        <li><strong>Schwarzbrot mit Schinken</strong> — dark rye with smoked ham, classic light lunch.</li>
+        <li><strong>Bratwurst at any heath kiosk</strong> — non-negotiable kid lunch.</li>
+      </ul>
+    </div>
+
+    <div class="food-block">
+      <h3>Ofer's foodie picks</h3>
+      <ul>
+        <li><strong>Hamburg — Fischmarkt</strong> (Sundays only, 5–9:30am): chaotic harbor fish market, get a Fischbrötchen and people-watch. Skip if not doing Sunday Hamburg.</li>
+        <li><strong>Hamburg — Bullerei</strong> (Tim Mälzer, in Sternschanze): smart bistro by Germany's most famous TV chef. Book ahead.</li>
+        <li><strong>Hamburg — Schanzenviertel</strong>: walk-up, snacks, beer, falafel, ice cream — perfect lunch wander.</li>
+        <li><strong>Frankfurt — Kleinmarkthalle</strong>: covered food market. Grüne Soße, Handkäs mit Musik, sausages, wine bar upstairs.</li>
+        <li><strong>Frankfurt — Adolf Wagner (Sachsenhausen)</strong>: 200-year-old apple-wine tavern. Order Ebbelwoi + Schnitzel + Grüne Soße. Group-friendly.</li>
+        <li><strong>Lüneburg — Pons</strong> (small but lovely): seasonal, modern German, for a couples' lunch if you and Maya escape one day.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ROAD TRIP -->
+<div class="section">
+  <h2>🚗 Road trip · Aug 26 → 28 · Bispingen to Frankfurt</h2>
+  <div class="sub-text">10 people in 2 cars · Ofer's family + grandparents + older sister's family · all kids 5+ (no toddler) so longer drives are fine</div>
+
+  <div class="note">
+    <strong>Big picture:</strong> Bispingen → Frankfurt is ~500 km / ~5 hr direct. Splitting it across 3 days with an overnight in Kassel works perfectly. Kassel is roughly halfway and has a UNESCO park and a Brothers-Grimm castle the kids will love.
+  </div>
+
+  <div class="day">
+    <h3>Day 1 · Bispingen → Hann. Münden → Kassel</h3>
+    <div class="date">Wednesday, August 26</div>
+    <div class="drive-bar">🚗 Total driving: ~3h 15m (split into two legs)</div>
+    <ul>
+      <li><strong>Pack out of Center Parcs by 10:00</strong> — first leg starts.</li>
+      <li><strong>Lunch stop · Hann. Münden (~2h 30m drive):</strong> Storybook half-timbered town where three rivers meet. Walk the old town, eat by the water. Allow 1.5–2 hours.</li>
+      <li><strong>Drive on to Kassel (~45 min)</strong></li>
+      <li><strong>Afternoon · Bergpark Wilhelmshöhe:</strong> UNESCO World Heritage park with a giant Hercules statue and dramatic <strong>water features</strong> cascading down. The water show runs only Wed/Sun/holidays at 14:30 — <strong>Aug 26 is a Wednesday, timing lines up.</strong> Be there by 14:00.</li>
+      <li><strong>Overnight Kassel.</strong> Two-room booking for 10 — book 2-3 weeks ahead.</li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h3>Day 2 · Kassel → Sababurg → Frankfurt</h3>
+    <div class="date">Thursday, August 27</div>
+    <div class="drive-bar">🚗 Total driving: ~2h 30m</div>
+    <ul>
+      <li><strong>Morning · Tierpark Sababurg (30 min from Kassel):</strong> One of Europe's oldest zoos in an old forest. Bison, wolves, deer to pet. Right next to the <strong>Sleeping Beauty Castle</strong> ruins (Brothers Grimm). Allow ~3 hours total.</li>
+      <li><strong>Drive to Frankfurt (~2h):</strong> Optional scenic detour via Marburg — beautiful hilltop university town if energy is up.</li>
+      <li><strong>Frankfurt afternoon/evening:</strong> Free time — explore Römerberg, walk along the Main, dinner in Sachsenhausen apple-wine taverns, or hit one of the museums (Senckenberg dinosaurs is the obvious kid pick).</li>
+      <li><strong>Overnight near Frankfurt airport</strong> — easiest for the early flight.</li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h3>Day 3 · Frankfurt → home</h3>
+    <div class="date">Friday, August 28</div>
+    <div class="drive-bar">✈️ Flight LY0358 · 10:55 from FRA Terminal 1</div>
+    <ul>
+      <li><strong>Wake up early</strong> — at FRA by ~8:00 for a 10:55 international flight with 4 people.</li>
+      <li><strong>Return rental cars</strong> on-airport.</li>
+      <li>Grandparents and older sister's family fly home from FRA on their own schedule — coordinate departure times.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <strong>Rainy-day swap:</strong> If Day 2 is washed out, skip Sababurg and go straight to Frankfurt — Senckenberg Museum, Frankfurt Zoo, and Palmengarten greenhouses all work great in rain.
+  </div>
+</div>
+
+<!-- PRACTICAL TIPS -->
+<div class="section">
+  <h2>Practical tips</h2>
+  <div class="picks">
+    <div class="pick"><strong>10:00 earliest start</strong>Most days have a relaxed morning — Aqua Mundo before breakfast, slow coffee, then out by 10. Plan accordingly.</div>
+    <div class="pick"><strong>Heide Park tickets</strong>Buy online a day ahead — much cheaper than the gate. Best on a weekday if possible.</div>
+    <div class="pick"><strong>Rental cars</strong>Pick up at Hamburg airport. With 14 people you'll need 3 cars — coordinate sizes (one minivan helps).</div>
+    <div class="pick"><strong>Cash</strong>Smaller cafés in the heath still don't take cards. Each family carry €50–100 in cash.</div>
+    <div class="pick"><strong>Center Parcs activities</strong>Many on-site activities (archery, climbing, special pool times) book up — reserve through the app on arrival.</div>
+    <div class="pick"><strong>Bergpark water features</strong>Run only Wed/Sun/holidays at 14:30, May–early Oct. Aug 26 is a Wednesday. Free; arrive 30 min early.</div>
+    <div class="pick"><strong>Group dinner bookings</strong>For tables of 14, call 2–3 days ahead. Hof Tütsberg fills first.</div>
+    <div class="pick"><strong>Weather</strong>Northern Germany in late August: mild (18–24°C), often rainy. Pack rain jackets per person.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const tracks = {
+  resort:  { label: "Resort day", color: "#6b9bcc", desc: "No driving" },
+  group:   { label: "Whole-group outings", color: "#1f6b54", desc: "Works for everyone, 2-12" },
+  hiking:  { label: "Hiking family", color: "#6c8a3d", desc: "For sister + Roni & Dani" },
+  theme:   { label: "Theme parks / cool stuff", color: "#c9842f", desc: "Big-day attractions" },
+  toddler: { label: "Toddler family", color: "#c46b9d", desc: "For Dana + Yali & Arielle" },
+  grand:   { label: "Grandparents solo", color: "#8b6db5", desc: "Cultural day trips" },
+};
+
+const activities = [
+  { name: "Aqua Mundo water park", track: "resort", drive: "On-site", tags: ["Indoor", "Must-do"], desc: "The Center Parcs subtropical pool — slides, wave pool, lazy river, toddler area. Included with stay.", tip: "Quietest in early morning (before breakfast) and at dinner time." },
+  { name: "Daily kids' activity program", track: "resort", drive: "On-site", tags: ["Kids"], desc: "Orry mascot meet-ups, kids' disco, crafts, sports — runs daily. Hits the sweet spot for the 5-9 yo crew.", tip: "Check the resort app every morning for the day's schedule." },
+  { name: "BALUBA indoor playground", track: "resort", drive: "On-site", tags: ["Indoor", "Kids"], desc: "Multi-level indoor jungle gym — perfect rainy-day rescue for ages 3-10.", tip: "Arielle will love it but needs a parent inside with her." },
+  { name: "Bowling, mini-golf, archery", track: "resort", drive: "On-site", tags: ["Indoor"], desc: "Easy evening activities for older kids and adults. Bowling especially good for a group.", tip: "Book through the app — slots fill in the evenings." },
+  { name: "Bike rental + forest trails", track: "resort", drive: "On-site", tags: ["Outdoors"], desc: "Family bikes with child seats and trailers — ride the resort and surrounding forest paths.", tip: "Reserve on arrival; rentals run out at peak times." },
+  { name: "Heide Park Soltau", track: "theme", drive: "15 min", tags: ["Must-do", "Full day", "All ages"], desc: "Northern Germany's biggest theme park — coasters for the older kids (Dani, Roni, Shira), Peppa Pig Land for Noa, Yali, Arielle, plus pirate ship and water rides.", tip: "Whole-family day. Buy tickets online. Plan ~6-8 hours; bring a stroller for Arielle." },
+  { name: "Wildpark Lüneburger Heide", track: "group", drive: "15 min", tags: ["Animals", "All ages", "Easy"], desc: "1,200 animals — bears, wolves, lynx — plus deer and goats kids can feed. Compact, stroller-friendly. Works for everyone.", tip: "Buy a bag of feed pellets at entry — highlight for the little ones." },
+  { name: "Heath carriage ride from Undeloh", track: "group", drive: "30 min", tags: ["Must-do", "All ages", "Scenic"], desc: "Horse-drawn Kremserwagen from Undeloh through the purple heath to Wilseder Berg. ~90 min round trip. August = peak bloom.", tip: "Just turn up at the Undeloh carriage stand. Combine with a coffee/cake stop in Undeloh village." },
+  { name: "Weltvogelpark Walsrode", track: "group", drive: "30 min", tags: ["Animals", "All ages"], desc: "World's largest bird park — 4,000 birds, free-flight shows, tropical walk-throughs. Stroller-friendly.", tip: "Check show times when you arrive and plan the day around them." },
+  { name: "Wilseder Berg loop hike", track: "hiking", drive: "30 min to Undeloh", tags: ["Hiking", "Half day"], desc: "Classic Lüneburg Heath walk — Undeloh to Wilseder Berg (highest point, 169m) and back. ~7 km, easy terrain, peak bloom in August.", tip: "Park at Undeloh; cars aren't allowed beyond. Pack a picnic." },
+  { name: "Totengrund valley walk", track: "hiking", drive: "30 min", tags: ["Hiking"], desc: "Dramatic heath valley — one of the most photographed spots in the Lüneburger Heide. Shorter walk option (~4 km).", tip: "Best at golden hour for photos." },
+  { name: "Schäfertanz heath trek", track: "hiking", drive: "20-30 min", tags: ["Hiking", "Unique"], desc: "Multi-hour heath trek that often crosses paths with the heath shepherd and his Heidschnucke flock.", tip: "Check Lüneburger Heide Verein website for routes that pass active shepherding areas." },
+  { name: "Heath bike loop from Bispingen", track: "hiking", drive: "0", tags: ["Outdoors", "Active"], desc: "Long bike loop through the heath — well-signed paths, can stretch 20-40 km depending on energy.", tip: "Roni and Dani will manage 25 km easily. Stop for ice cream in Schneverdingen." },
+  { name: "Snow Dome Bispingen", track: "theme", drive: "5 min", tags: ["Indoor", "Active", "Quirky"], desc: "Year-round indoor ski slope — skiing, snowboarding, or just sledging. Rentals on site. Half-day max.", tip: "Bring warm layers; kids get cold fast in t-shirts." },
+  { name: "Serengeti Park Hodenhagen", track: "theme", drive: "40 min", tags: ["Animals", "Theme park", "Full day"], desc: "Drive-through safari (lions, giraffes, rhinos) plus a separate amusement park section. Works for older kids especially.", tip: "Don't open windows in the predator zones. Roni and Dani's day; Arielle would be too small." },
+  { name: "Iserhatsche estate", track: "theme", drive: "5 min", tags: ["Quirky", "Easy"], desc: "Eccentric private estate with a fairy-tale 'Magnetenberg', dinosaur sculptures, and a mausoleum. Half day. Works for younger kids especially.", tip: "Bring a picnic; the on-site café is small." },
+  { name: "Ralf Schumacher Kart Center", track: "theme", drive: "5 min", tags: ["Active", "Older kids"], desc: "Indoor kart track owned by the F1 driver. Adult karts and a kids track (typically age 8+). Great for Roni, Dani, Shira.", tip: "Book online; weekends fill up. About 1.5 hours total." },
+  { name: "Höpen Schneverdingen", track: "toddler", drive: "15 min", tags: ["Outdoors", "Easy"], desc: "Easy heathland walk with a viewing tower and heather garden. Short, scenic, works with a stroller.", tip: "Combine with ice cream in Schneverdingen town." },
+  { name: "Iserhatsche (toddler version)", track: "toddler", drive: "5 min", tags: ["Easy", "Quirky"], desc: "Same estate as above — but for toddlers, just the gardens and dinosaur statues, skip the longer walks. 1-2 hours.", tip: "Stroller-accessible most of the way." },
+  { name: "Bispingen village playground", track: "toddler", drive: "5 min", tags: ["Easy", "Free"], desc: "Public playground in town — easy outing if Arielle needs to burn off energy without a big drive.", tip: "Pair with a coffee at one of the cafés on the main street." },
+  { name: "Wildpark half-day (toddler-paced)", track: "toddler", drive: "15 min", tags: ["Animals", "Easy"], desc: "Wildpark Lüneburger Heide is small enough for a 2-3 hour visit at a slow pace — feed the deer and out.", tip: "Aim for morning before nap, or late afternoon." },
+  { name: "Lüneburg town", track: "grand", drive: "45 min", tags: ["City", "Easy half-day"], desc: "Beautifully preserved Hanseatic salt town. Old harbor, town hall, German Salt Museum. Lunch at one of the riverside cafés.", tip: "Half-day; very their vibe — pretty wandering, not an attraction-marathon." },
+  { name: "Hamburg full day", track: "grand", drive: "1 hr", tags: ["City", "Full day"], desc: "Kunsthalle (art museum), Speicherstadt warehouse district, harbor boat tour, Elbphilharmonie viewing terrace. Easy on/off public transport.", tip: "Park & ride at a U-Bahn station outside the city center — cheaper, avoids traffic." },
+  { name: "Bremen day trip", track: "grand", drive: "1.5 hr", tags: ["City", "Full day"], desc: "Town Musicians statue, Schnoor old quarter, Böttcherstraße, Kunsthalle Bremen. Walkable, charming, manageable scale.", tip: "Easy day trip — they can do it in 6-7 hours." },
+  { name: "Celle (Baroque town)", track: "grand", drive: "30 min", tags: ["City", "Underrated"], desc: "Beautifully preserved half-timbered town with a ducal palace. Less touristy than Lüneburg, very atmospheric.", tip: "Easy half-day — combine with lunch at one of the old town restaurants." },
+  { name: "Hannover (zoo + gardens)", track: "grand", drive: "1.5 hr", tags: ["City"], desc: "Erlebnis-Zoo Hannover (one of Germany's best) and Herrenhäuser Gärten next door — Baroque garden masterpiece.", tip: "Pick the zoo OR the gardens, not both in one day." },
+];
+
+const cardsEl = document.getElementById('cards');
+const filtersEl = document.getElementById('filters');
+let activeFilter = 'all';
+
+function buildFilters() {
+  const counts = { all: activities.length };
+  for (const a of activities) counts[a.track] = (counts[a.track] || 0) + 1;
+  const filters = [
+    { key: 'all', label: 'All' },
+    ...Object.entries(tracks).map(([k, v]) => ({ key: k, label: v.label })),
+  ];
+  filtersEl.innerHTML = filters.map(f =>
+    `<button data-filter="${f.key}" class="${f.key === activeFilter ? 'active' : ''}">${f.label} <span class="count">${counts[f.key] || 0}</span></button>`
+  ).join('');
+}
+
+function render() {
+  const visible = activities.filter(a => activeFilter === 'all' || a.track === activeFilter);
+  cardsEl.innerHTML = visible.map(a => {
+    const t = tracks[a.track];
+    return `
+    <div class="card track-${a.track}">
+      <div class="track-label" style="color:${t.color}">${t.label}</div>
+      <div class="top">
+        <h3>${a.name}</h3>
+        <span class="drive">${a.drive}</span>
+      </div>
+      <div class="tags">${a.tags.map(tag => {
+        let cls = '';
+        if (tag === 'Must-do') cls = 'must';
+        else if (tag === 'Indoor') cls = 'rain';
+        return `<span class="tag ${cls}">${tag}</span>`;
+      }).join('')}</div>
+      <div class="desc">${a.desc}</div>
+      ${a.tip ? `<div class="tip">💡 ${a.tip}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+filtersEl.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON' && e.target.parentElement?.tagName !== 'BUTTON') return;
+  const btn = e.target.tagName === 'BUTTON' ? e.target : e.target.parentElement;
+  activeFilter = btn.dataset.filter;
+  filtersEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  try { localStorage.setItem('bispingen-filter', activeFilter); } catch(_) {}
+  render();
+});
+
+try {
+  const saved = localStorage.getItem('bispingen-filter');
+  if (saved && (saved === 'all' || tracks[saved])) activeFilter = saved;
+} catch(_) {}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
