@@ -108,7 +108,8 @@ header.hero .meta div { background: rgba(255,255,255,0.14); padding: 6px 12px; b
 .card {
   background: white;
   border-radius: 12px;
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   display: flex; flex-direction: column;
   transition: transform 0.15s, box-shadow 0.15s;
@@ -121,6 +122,11 @@ header.hero .meta div { background: rgba(255,255,255,0.14); padding: 6px 12px; b
 .card.track-toddler { border-top-color: #c46b9d; }
 .card.track-grand { border-top-color: #8b6db5; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.card-img {
+  width: 100%; height: 150px; object-fit: cover; display: block;
+  background: linear-gradient(135deg, #ebe2d0, #d6cfc0);
+}
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex-grow: 1; }
 .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .card h3 { margin: 0 0 4px; font-size: 15px; color: #2b2a27; }
 .card .drive {
@@ -450,33 +456,44 @@ const tracks = {
   grand:   { label: "Grandparents solo", color: "#8b6db5", desc: "Cultural day trips" },
 };
 
+const IMG_HEATH = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/L%C3%BCneburger_Heide_-_038.jpg/600px-L%C3%BCneburger_Heide_-_038.jpg";
+const IMG_SHEEP = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Graue_geh%C3%B6rnte_Heidschnucke_qtl1.jpg/600px-Graue_geh%C3%B6rnte_Heidschnucke_qtl1.jpg";
+const IMG_ISERHATSCHE = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Iserhatsche_01_Spt09JgdVilla.jpg/600px-Iserhatsche_01_Spt09JgdVilla.jpg";
+const IMG_PLAYGROUND = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Argos_playground.jpg/600px-Argos_playground.jpg";
+const IMG_CYCLING = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Alexandra_Engen_2012_London_Olympics_002.jpg/600px-Alexandra_Engen_2012_London_Olympics_002.jpg";
+
 const activities = [
-  { name: "Aqua Mundo water park", track: "resort", drive: "On-site", tags: ["Indoor", "Must-do"], desc: "The Center Parcs subtropical pool — slides, wave pool, lazy river, toddler area. Included with stay.", tip: "Quietest in early morning (before breakfast) and at dinner time." },
-  { name: "Daily kids' activity program", track: "resort", drive: "On-site", tags: ["Kids"], desc: "Orry mascot meet-ups, kids' disco, crafts, sports — runs daily. Hits the sweet spot for the 5-9 yo crew.", tip: "Check the resort app every morning for the day's schedule." },
-  { name: "BALUBA indoor playground", track: "resort", drive: "On-site", tags: ["Indoor", "Kids"], desc: "Multi-level indoor jungle gym — perfect rainy-day rescue for ages 3-10.", tip: "Arielle will love it but needs a parent inside with her." },
-  { name: "Bowling, mini-golf, archery", track: "resort", drive: "On-site", tags: ["Indoor"], desc: "Easy evening activities for older kids and adults. Bowling especially good for a group.", tip: "Book through the app — slots fill in the evenings." },
-  { name: "Bike rental + forest trails", track: "resort", drive: "On-site", tags: ["Outdoors"], desc: "Family bikes with child seats and trailers — ride the resort and surrounding forest paths.", tip: "Reserve on arrival; rentals run out at peak times." },
-  { name: "Heide Park Soltau", track: "theme", drive: "15 min", tags: ["Must-do", "Full day", "All ages"], desc: "Northern Germany's biggest theme park — coasters for the older kids (Dani, Roni, Shira), Peppa Pig Land for Noa, Yali, Arielle, plus pirate ship and water rides.", tip: "Whole-family day. Buy tickets online. Plan ~6-8 hours; bring a stroller for Arielle." },
-  { name: "Wildpark Lüneburger Heide", track: "group", drive: "15 min", tags: ["Animals", "All ages", "Easy"], desc: "1,200 animals — bears, wolves, lynx — plus deer and goats kids can feed. Compact, stroller-friendly. Works for everyone.", tip: "Buy a bag of feed pellets at entry — highlight for the little ones." },
-  { name: "Heath carriage ride from Undeloh", track: "group", drive: "30 min", tags: ["Must-do", "All ages", "Scenic"], desc: "Horse-drawn Kremserwagen from Undeloh through the purple heath to Wilseder Berg. ~90 min round trip. August = peak bloom.", tip: "Just turn up at the Undeloh carriage stand. Combine with a coffee/cake stop in Undeloh village." },
-  { name: "Weltvogelpark Walsrode", track: "group", drive: "30 min", tags: ["Animals", "All ages"], desc: "World's largest bird park — 4,000 birds, free-flight shows, tropical walk-throughs. Stroller-friendly.", tip: "Check show times when you arrive and plan the day around them." },
-  { name: "Wilseder Berg loop hike", track: "hiking", drive: "30 min to Undeloh", tags: ["Hiking", "Half day"], desc: "Classic Lüneburg Heath walk — Undeloh to Wilseder Berg (highest point, 169m) and back. ~7 km, easy terrain, peak bloom in August.", tip: "Park at Undeloh; cars aren't allowed beyond. Pack a picnic." },
-  { name: "Totengrund valley walk", track: "hiking", drive: "30 min", tags: ["Hiking"], desc: "Dramatic heath valley — one of the most photographed spots in the Lüneburger Heide. Shorter walk option (~4 km).", tip: "Best at golden hour for photos." },
-  { name: "Schäfertanz heath trek", track: "hiking", drive: "20-30 min", tags: ["Hiking", "Unique"], desc: "Multi-hour heath trek that often crosses paths with the heath shepherd and his Heidschnucke flock.", tip: "Check Lüneburger Heide Verein website for routes that pass active shepherding areas." },
-  { name: "Heath bike loop from Bispingen", track: "hiking", drive: "0", tags: ["Outdoors", "Active"], desc: "Long bike loop through the heath — well-signed paths, can stretch 20-40 km depending on energy.", tip: "Roni and Dani will manage 25 km easily. Stop for ice cream in Schneverdingen." },
-  { name: "Snow Dome Bispingen", track: "theme", drive: "5 min", tags: ["Indoor", "Active", "Quirky"], desc: "Year-round indoor ski slope — skiing, snowboarding, or just sledging. Rentals on site. Half-day max.", tip: "Bring warm layers; kids get cold fast in t-shirts." },
-  { name: "Serengeti Park Hodenhagen", track: "theme", drive: "40 min", tags: ["Animals", "Theme park", "Full day"], desc: "Drive-through safari (lions, giraffes, rhinos) plus a separate amusement park section. Works for older kids especially.", tip: "Don't open windows in the predator zones. Roni and Dani's day; Arielle would be too small." },
-  { name: "Iserhatsche estate", track: "theme", drive: "5 min", tags: ["Quirky", "Easy"], desc: "Eccentric private estate with a fairy-tale 'Magnetenberg', dinosaur sculptures, and a mausoleum. Half day. Works for younger kids especially.", tip: "Bring a picnic; the on-site café is small." },
-  { name: "Ralf Schumacher Kart Center", track: "theme", drive: "5 min", tags: ["Active", "Older kids"], desc: "Indoor kart track owned by the F1 driver. Adult karts and a kids track (typically age 8+). Great for Roni, Dani, Shira.", tip: "Book online; weekends fill up. About 1.5 hours total." },
-  { name: "Höpen Schneverdingen", track: "toddler", drive: "15 min", tags: ["Outdoors", "Easy"], desc: "Easy heathland walk with a viewing tower and heather garden. Short, scenic, works with a stroller.", tip: "Combine with ice cream in Schneverdingen town." },
-  { name: "Iserhatsche (toddler version)", track: "toddler", drive: "5 min", tags: ["Easy", "Quirky"], desc: "Same estate as above — but for toddlers, just the gardens and dinosaur statues, skip the longer walks. 1-2 hours.", tip: "Stroller-accessible most of the way." },
-  { name: "Bispingen village playground", track: "toddler", drive: "5 min", tags: ["Easy", "Free"], desc: "Public playground in town — easy outing if Arielle needs to burn off energy without a big drive.", tip: "Pair with a coffee at one of the cafés on the main street." },
-  { name: "Wildpark half-day (toddler-paced)", track: "toddler", drive: "15 min", tags: ["Animals", "Easy"], desc: "Wildpark Lüneburger Heide is small enough for a 2-3 hour visit at a slow pace — feed the deer and out.", tip: "Aim for morning before nap, or late afternoon." },
-  { name: "Lüneburg town", track: "grand", drive: "45 min", tags: ["City", "Easy half-day"], desc: "Beautifully preserved Hanseatic salt town. Old harbor, town hall, German Salt Museum. Lunch at one of the riverside cafés.", tip: "Half-day; very their vibe — pretty wandering, not an attraction-marathon." },
-  { name: "Hamburg full day", track: "grand", drive: "1 hr", tags: ["City", "Full day"], desc: "Kunsthalle (art museum), Speicherstadt warehouse district, harbor boat tour, Elbphilharmonie viewing terrace. Easy on/off public transport.", tip: "Park & ride at a U-Bahn station outside the city center — cheaper, avoids traffic." },
-  { name: "Bremen day trip", track: "grand", drive: "1.5 hr", tags: ["City", "Full day"], desc: "Town Musicians statue, Schnoor old quarter, Böttcherstraße, Kunsthalle Bremen. Walkable, charming, manageable scale.", tip: "Easy day trip — they can do it in 6-7 hours." },
-  { name: "Celle (Baroque town)", track: "grand", drive: "30 min", tags: ["City", "Underrated"], desc: "Beautifully preserved half-timbered town with a ducal palace. Less touristy than Lüneburg, very atmospheric.", tip: "Easy half-day — combine with lunch at one of the old town restaurants." },
-  { name: "Hannover (zoo + gardens)", track: "grand", drive: "1.5 hr", tags: ["City"], desc: "Erlebnis-Zoo Hannover (one of Germany's best) and Herrenhäuser Gärten next door — Baroque garden masterpiece.", tip: "Pick the zoo OR the gardens, not both in one day." },
+  { name: "Aqua Mundo water park", track: "resort", drive: "On-site", tags: ["Indoor", "Must-do"], desc: "The Center Parcs subtropical pool — slides, wave pool, lazy river, toddler area. Included with stay.", tip: "Quietest in early morning (before breakfast) and at dinner time.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/WDW_Typhoon_Lagoon_Surf_Pool.JPG/600px-WDW_Typhoon_Lagoon_Surf_Pool.JPG" },
+  { name: "Daily kids' activity program", track: "resort", drive: "On-site", tags: ["Kids"], desc: "Orry mascot meet-ups, kids' disco, crafts, sports — runs daily. Hits the sweet spot for the 5-9 yo crew.", tip: "Check the resort app every morning for the day's schedule.", img: IMG_PLAYGROUND },
+  { name: "BALUBA indoor playground", track: "resort", drive: "On-site", tags: ["Indoor", "Kids"], desc: "Multi-level indoor jungle gym — perfect rainy-day rescue for ages 3-10.", tip: "Arielle will love it but needs a parent inside with her.", img: IMG_PLAYGROUND },
+  { name: "Bowling, mini-golf, archery", track: "resort", drive: "On-site", tags: ["Indoor"], desc: "Easy evening activities for older kids and adults. Bowling especially good for a group.", tip: "Book through the app — slots fill in the evenings.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Minigolf.jpg/600px-Minigolf.jpg" },
+  { name: "Bike rental + forest trails", track: "resort", drive: "On-site", tags: ["Outdoors"], desc: "Family bikes with child seats and trailers — ride the resort and surrounding forest paths.", tip: "Reserve on arrival; rentals run out at peak times.", img: IMG_CYCLING },
+
+  { name: "Heide Park Soltau", track: "theme", drive: "15 min", tags: ["Must-do", "Full day", "All ages"], desc: "Northern Germany's biggest theme park — coasters for the older kids (Dani, Roni, Shira), Peppa Pig Land for Noa, Yali, Arielle, plus pirate ship and water rides.", tip: "Whole-family day. Buy tickets online. Plan ~6-8 hours; bring a stroller for Arielle.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Colossos_-_Kampf_der_Giganten_Gigant_mit_Flammen.jpg/600px-Colossos_-_Kampf_der_Giganten_Gigant_mit_Flammen.jpg" },
+  { name: "Wildpark Lüneburger Heide", track: "group", drive: "15 min", tags: ["Animals", "All ages", "Easy"], desc: "1,200 animals — bears, wolves, lynx — plus deer and goats kids can feed. Compact, stroller-friendly. Works for everyone.", tip: "Buy a bag of feed pellets at entry — highlight for the little ones.", img: IMG_SHEEP },
+  { name: "Heath carriage ride from Undeloh", track: "group", drive: "30 min", tags: ["Must-do", "All ages", "Scenic"], desc: "Horse-drawn Kremserwagen from Undeloh through the purple heath to Wilseder Berg. ~90 min round trip. August = peak bloom.", tip: "Just turn up at the Undeloh carriage stand. Combine with a coffee/cake stop in Undeloh village.", img: IMG_HEATH },
+  { name: "Weltvogelpark Walsrode", track: "group", drive: "30 min", tags: ["Animals", "All ages"], desc: "World's largest bird park — 4,000 birds, free-flight shows, tropical walk-throughs. Stroller-friendly.", tip: "Check show times when you arrive and plan the day around them.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/VPW_Parkanlage.jpg/600px-VPW_Parkanlage.jpg" },
+
+  { name: "Wilseder Berg loop hike", track: "hiking", drive: "30 min to Undeloh", tags: ["Hiking", "Half day"], desc: "Classic Lüneburg Heath walk — Undeloh to Wilseder Berg (highest point, 169m) and back. ~7 km, easy terrain, peak bloom in August.", tip: "Park at Undeloh; cars aren't allowed beyond. Pack a picnic.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Wilseder_Berg_006.jpg/600px-Wilseder_Berg_006.jpg" },
+  { name: "Totengrund valley walk", track: "hiking", drive: "30 min", tags: ["Hiking"], desc: "Dramatic heath valley — one of the most photographed spots in the Lüneburger Heide. Shorter walk option (~4 km).", tip: "Best at golden hour for photos.", img: IMG_HEATH },
+  { name: "Schäfertanz heath trek", track: "hiking", drive: "20-30 min", tags: ["Hiking", "Unique"], desc: "Multi-hour heath trek that often crosses paths with the heath shepherd and his Heidschnucke flock.", tip: "Check Lüneburger Heide Verein website for routes that pass active shepherding areas.", img: IMG_SHEEP },
+  { name: "Heath bike loop from Bispingen", track: "hiking", drive: "0", tags: ["Outdoors", "Active"], desc: "Long bike loop through the heath — well-signed paths, can stretch 20-40 km depending on energy.", tip: "Roni and Dani will manage 25 km easily. Stop for ice cream in Schneverdingen.", img: IMG_CYCLING },
+
+  { name: "Snow Dome Bispingen", track: "theme", drive: "5 min", tags: ["Indoor", "Active", "Quirky"], desc: "Year-round indoor ski slope — skiing, snowboarding, or just sledging. Rentals on site. Half-day max.", tip: "Bring warm layers; kids get cold fast in t-shirts.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/SnowWorld-Opening-2024.jpg/600px-SnowWorld-Opening-2024.jpg" },
+  { name: "Serengeti Park Hodenhagen", track: "theme", drive: "40 min", tags: ["Animals", "Theme park", "Full day"], desc: "Drive-through safari (lions, giraffes, rhinos) plus a separate amusement park section. Works for older kids especially.", tip: "Don't open windows in the predator zones. Roni and Dani's day; Arielle would be too small.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Serengetipark_Eingang.jpg/600px-Serengetipark_Eingang.jpg" },
+  { name: "Iserhatsche estate", track: "theme", drive: "5 min", tags: ["Quirky", "Easy"], desc: "Eccentric private estate with a fairy-tale 'Magnetenberg', dinosaur sculptures, and a mausoleum. Half day. Works for younger kids especially.", tip: "Bring a picnic; the on-site café is small.", img: IMG_ISERHATSCHE },
+  { name: "Ralf Schumacher Kart Center", track: "theme", drive: "5 min", tags: ["Active", "Older kids"], desc: "Indoor kart track owned by the F1 driver. Adult karts and a kids track (typically age 8+). Great for Roni, Dani, Shira.", tip: "Book online; weekends fill up. About 1.5 hours total.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/%D0%9A%D0%BB%D0%B0%D1%81_60.jpg/600px-%D0%9A%D0%BB%D0%B0%D1%81_60.jpg" },
+
+  { name: "Höpen Schneverdingen", track: "toddler", drive: "15 min", tags: ["Outdoors", "Easy"], desc: "Easy heathland walk with a viewing tower and heather garden. Short, scenic, works with a stroller.", tip: "Combine with ice cream in Schneverdingen town.", img: IMG_HEATH },
+  { name: "Iserhatsche (toddler version)", track: "toddler", drive: "5 min", tags: ["Easy", "Quirky"], desc: "Same estate as above — but for toddlers, just the gardens and dinosaur statues, skip the longer walks. 1-2 hours.", tip: "Stroller-accessible most of the way.", img: IMG_ISERHATSCHE },
+  { name: "Bispingen village playground", track: "toddler", drive: "5 min", tags: ["Easy", "Free"], desc: "Public playground in town — easy outing if Arielle needs to burn off energy without a big drive.", tip: "Pair with a coffee at one of the cafés on the main street.", img: IMG_PLAYGROUND },
+  { name: "Wildpark half-day (toddler-paced)", track: "toddler", drive: "15 min", tags: ["Animals", "Easy"], desc: "Wildpark Lüneburger Heide is small enough for a 2-3 hour visit at a slow pace — feed the deer and out.", tip: "Aim for morning before nap, or late afternoon.", img: IMG_SHEEP },
+
+  { name: "Lüneburg town", track: "grand", drive: "45 min", tags: ["City", "Easy half-day"], desc: "Beautifully preserved Hanseatic salt town. Old harbor, town hall, German Salt Museum. Lunch at one of the riverside cafés.", tip: "Half-day; very their vibe — pretty wandering, not an attraction-marathon.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/2010-06-06-lueneburg-by-RalfR-10.jpg/600px-2010-06-06-lueneburg-by-RalfR-10.jpg" },
+  { name: "Hamburg full day", track: "grand", drive: "1 hr", tags: ["City", "Full day"], desc: "Kunsthalle (art museum), Speicherstadt warehouse district, harbor boat tour, Elbphilharmonie viewing terrace. Easy on/off public transport.", tip: "Park & ride at a U-Bahn station outside the city center — cheaper, avoids traffic.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Speicherstadt_abends.jpg/600px-Speicherstadt_abends.jpg" },
+  { name: "Bremen day trip", track: "grand", drive: "1.5 hr", tags: ["City", "Full day"], desc: "Town Musicians statue, Schnoor old quarter, Böttcherstraße, Kunsthalle Bremen. Walkable, charming, manageable scale.", tip: "Easy day trip — they can do it in 6-7 hours.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Bremen.band.500pix.jpg/600px-Bremen.band.500pix.jpg" },
+  { name: "Celle (Baroque town)", track: "grand", drive: "30 min", tags: ["City", "Underrated"], desc: "Beautifully preserved half-timbered town with a ducal palace. Less touristy than Lüneburg, very atmospheric.", tip: "Easy half-day — combine with lunch at one of the old town restaurants.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Schlosscelle.jpg/600px-Schlosscelle.jpg" },
+  { name: "Hannover (zoo + gardens)", track: "grand", drive: "1.5 hr", tags: ["City"], desc: "Erlebnis-Zoo Hannover (one of Germany's best) and Herrenhäuser Gärten next door — Baroque garden masterpiece.", tip: "Pick the zoo OR the gardens, not both in one day.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Zoo_Hannover_Eingang_ausen.jpg/600px-Zoo_Hannover_Eingang_ausen.jpg" },
 ];
 
 const cardsEl = document.getElementById('cards');
@@ -501,19 +518,22 @@ function render() {
     const t = tracks[a.track];
     return `
     <div class="card track-${a.track}">
-      <div class="track-label" style="color:${t.color}">${t.label}</div>
-      <div class="top">
-        <h3>${a.name}</h3>
-        <span class="drive">${a.drive}</span>
+      ${a.img ? `<img class="card-img" src="${a.img}" alt="${a.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
+      <div class="card-body">
+        <div class="track-label" style="color:${t.color}">${t.label}</div>
+        <div class="top">
+          <h3>${a.name}</h3>
+          <span class="drive">${a.drive}</span>
+        </div>
+        <div class="tags">${a.tags.map(tag => {
+          let cls = '';
+          if (tag === 'Must-do') cls = 'must';
+          else if (tag === 'Indoor') cls = 'rain';
+          return `<span class="tag ${cls}">${tag}</span>`;
+        }).join('')}</div>
+        <div class="desc">${a.desc}</div>
+        ${a.tip ? `<div class="tip">💡 ${a.tip}</div>` : ''}
       </div>
-      <div class="tags">${a.tags.map(tag => {
-        let cls = '';
-        if (tag === 'Must-do') cls = 'must';
-        else if (tag === 'Indoor') cls = 'rain';
-        return `<span class="tag ${cls}">${tag}</span>`;
-      }).join('')}</div>
-      <div class="desc">${a.desc}</div>
-      ${a.tip ? `<div class="tip">💡 ${a.tip}</div>` : ''}
     </div>`;
   }).join('');
 }
